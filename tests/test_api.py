@@ -5,7 +5,7 @@ from random import randint
 MAX_INT64 = 2**63 - 1
 MIN_INT64 = -2**63     
 
-pytestmark = pytest.mark.flaky(reruns=7, reruns_delay=2) #Put и Delete часто не с первого раза
+pytestmark = pytest.mark.flaky(reruns=7, reruns_delay=2) #Put Рё Delete С‡Р°СЃС‚Рѕ РЅРµ СЃ РїРµСЂРІРѕРіРѕ СЂР°Р·Р°
 
 link = "https://petstore.swagger.io/v2"
 
@@ -96,12 +96,12 @@ class TestPetPostAdd:
     def test_invalid_name(self):
         json_data = {"id": 1, "name": 123}
         response = requests.post(f'{link}/pet/', json=json_data)
-        assert response.status_code == 200 #Должна быть 405
+        assert response.status_code == 200 #Р”РѕР»Р¶РЅР° Р±С‹С‚СЊ 405
 
     def test_invalid_status(self):
         json_data = {"id": 1, "name": "dog",  "status": 123}
         response = requests.post(f'{link}/pet/', json=json_data)
-        assert response.status_code == 200 #Должна быть 405
+        assert response.status_code == 200 #Р”РѕР»Р¶РЅР° Р±С‹С‚СЊ 405
 
 class TestPetPut:
     def test_correct(self):
@@ -110,14 +110,14 @@ class TestPetPut:
 
         json_data_1 = {"id": id_req, "name": "dog", "status": "available"}
 
-        #Создание изначального id
+        #РЎРѕР·РґР°РЅРёРµ РёР·РЅР°С‡Р°Р»СЊРЅРѕРіРѕ id
         response = requests.post(f'{link}/pet/', json=json_data_1)
         assert response.status_code == 200
         
         response = requests.get(f'{link}/pet/{id_req}')
         assert response.status_code == 200
         
-        #Проверка что создался
+        #РџСЂРѕРІРµСЂРєР° С‡С‚Рѕ СЃРѕР·РґР°Р»СЃСЏ
         data = response.json()
         assert data["id"] == id_req
         assert data["name"] == "dog"
@@ -125,14 +125,14 @@ class TestPetPut:
 
         json_data_2 = {"id": id_req, "name": "cat", "status": "sold"}
 
-        #Обновление
+        #РћР±РЅРѕРІР»РµРЅРёРµ
         response = requests.put(f'{link}/pet/', json=json_data_2)
         assert response.status_code == 200
 
         response = requests.get(f'{link}/pet/{id_req}')
         assert response.status_code == 200
 
-        #Проверка, что обновился  
+        #РџСЂРѕРІРµСЂРєР°, С‡С‚Рѕ РѕР±РЅРѕРІРёР»СЃСЏ  
         data = response.json()
         assert data["id"] == id_req
         assert data["name"] == "cat"
@@ -143,11 +143,11 @@ class TestPetPut:
     @pytest.mark.parametrize('id_req', [0, MIN_INT64])
     def test_update_empty(self, id_req):
         response = requests.get(f'{link}/pet/{id_req}')
-        assert response.status_code == 404 #Ресурса не существует
+        assert response.status_code == 404 #Р РµСЃСѓСЂСЃР° РЅРµ СЃСѓС‰РµСЃС‚РІСѓРµС‚
 
         json_data = {"id": id_req}
         response = requests.put(f'{link}/pet/', json=json_data)
-        assert response.status_code == 200 #Должна быть 404
+        assert response.status_code == 200 #Р”РѕР»Р¶РЅР° Р±С‹С‚СЊ 404
 
     def test_max_int(self):
         id_req = MAX_INT64
@@ -168,17 +168,17 @@ class TestPetPut:
     def test_invalid_name(self):
         json_data = {"id": 1, "name": 123}
         response = requests.put(f'{link}/pet/', json=json_data)
-        assert response.status_code == 200 #Должна быть 405
+        assert response.status_code == 200 #Р”РѕР»Р¶РЅР° Р±С‹С‚СЊ 405
 
     def test_invalid_status(self):
         json_data = {"id": 1, "name": "dog",  "status": 123}
         response = requests.put(f'{link}/pet/', json=json_data)
-        assert response.status_code == 200 #Должна быть 405
+        assert response.status_code == 200 #Р”РѕР»Р¶РЅР° Р±С‹С‚СЊ 405
 
     def test_status(self):
         json_data = {}
         response = requests.put(f'{link}/pet/', json=json_data)
-        assert response.status_code == 200 #Должна быть 405
+        assert response.status_code == 200 #Р”РѕР»Р¶РЅР° Р±С‹С‚СЊ 405
 
 class TestPetDelete:
     @pytest.mark.parametrize('id_req', [1, MAX_INT64])
@@ -187,20 +187,20 @@ class TestPetDelete:
     
         requests.delete(f'{link}/pet/{id_req}')
 
-        #Создание изначального id
+        #РЎРѕР·РґР°РЅРёРµ РёР·РЅР°С‡Р°Р»СЊРЅРѕРіРѕ id
         response = requests.post(f'{link}/pet/', json=json_data)
         assert response.status_code == 200
         
-        #Проверка что создался
+        #РџСЂРѕРІРµСЂРєР° С‡С‚Рѕ СЃРѕР·РґР°Р»СЃСЏ
         #response = requests.get(f'{link}/pet/{id}')
         #assert response.status_code == 200 
-        # Часто ошибка 404, поэтому проверку убрал
+        # Р§Р°СЃС‚Рѕ РѕС€РёР±РєР° 404, РїРѕСЌС‚РѕРјСѓ РїСЂРѕРІРµСЂРєСѓ СѓР±СЂР°Р»
 
-        #Удаление
+        #РЈРґР°Р»РµРЅРёРµ
         response = requests.delete(f'{link}/pet/{id_req}', headers={"api_key": "api_key"})
         assert response.status_code == 200
         
-        #Проверка, что удалился  
+        #РџСЂРѕРІРµСЂРєР°, С‡С‚Рѕ СѓРґР°Р»РёР»СЃСЏ  
         response = requests.get(f'{link}/pet/{id_req}')
         assert response.status_code == 404
 
